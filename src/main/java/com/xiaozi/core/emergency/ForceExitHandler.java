@@ -36,6 +36,26 @@ public class ForceExitHandler {
         // 绕过所有 JVM 关闭钩子，直接强杀进程
         Runtime.getRuntime().halt(1);
     }
+    private static void printFriendlyGuide() {
+        XiaoZiCoreMod.LOGGER.error("");
+        XiaoZiCoreMod.LOGGER.error("--------------------------------------------");
+        XiaoZiCoreMod.LOGGER.error("  [假死拯救者] 游戏已因服务器死锁被强制结束。");
+        XiaoZiCoreMod.LOGGER.error("");
+        XiaoZiCoreMod.LOGGER.error("   存档已备份至:");
+        XiaoZiCoreMod.LOGGER.error("     crash-reports/emergency_backups/");
+        XiaoZiCoreMod.LOGGER.error("");
+        XiaoZiCoreMod.LOGGER.error("   想快速知道是哪个模组干的？");
+        XiaoZiCoreMod.LOGGER.error("安装OBA模组https://www.mcmod.cn/class/32286.html");
+        XiaoZiCoreMod.LOGGER.error("     1.重新进游戏后，在游戏中重新触发问题，让它自然强制退出");
+        XiaoZiCoreMod.LOGGER.error("     2.然后查看 logs/oba-report-*.txt（OBA 报告通俗易懂）");
+        XiaoZiCoreMod.LOGGER.error("");
+        XiaoZiCoreMod.LOGGER.error("   想深入分析死锁原因？");
+        XiaoZiCoreMod.LOGGER.error("     - 把本模组生成的线程转储和游戏日志<比如logs下的debug.log和latest.log>发给 AI 或开发者:");
+        XiaoZiCoreMod.LOGGER.error("       crash-reports/watchdog_dumps/");
+        XiaoZiCoreMod.LOGGER.error("     - 附带 crash-reports/ 下的完整日志效果更佳");
+        XiaoZiCoreMod.LOGGER.error("---------------------------------------------");
+        XiaoZiCoreMod.LOGGER.error("");
+    }
 
     private static void dumpThreadStacks() {
         StringBuilder sb = new StringBuilder();

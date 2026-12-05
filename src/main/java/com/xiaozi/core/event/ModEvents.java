@@ -7,7 +7,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
-@EventBusSubscriber(modid = XiaoZiCoreMod.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = XiaoZiCoreMod.MOD_ID)
 public class ModEvents {
 
     @SubscribeEvent

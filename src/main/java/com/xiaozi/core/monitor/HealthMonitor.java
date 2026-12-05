@@ -38,6 +38,9 @@ public class HealthMonitor {
         XiaoZiCoreMod.LOGGER.info("XiaoZi Watchdog stopped.");
     }
 
+    // 在类里加上这个字段（如果还没有的话）
+    private static int stuckCount = 0;
+
     private static void checkHealth() {
         if (currentServer == null || isEmergency) return;
 
@@ -46,23 +49,26 @@ public class HealthMonitor {
         long now = System.currentTimeMillis();
 
         if (currentTick == lastTick) {
+            stuckCount++;
             long stuckDuration = now - lastTickTime;
-            
-            // 卡住超过 35 秒，且服务器仍在运行
-            if (stuckDuration > 35000 && currentServer.isRunning()) {
+
+            // 从配置读取阈值，默认 33 秒
+            int thresholdSeconds = XiaoZiCoreConfig.STUCK_THRESHOLD.get();
+
+            // 卡住超过阈值，且服务器仍在运行
+            if (stuckDuration >= thresholdSeconds * 1000L && currentServer.isRunning()) {
                 // 尝试判断 Server 线程状态（可选，增加准确性）
                 Thread serverThread = Thread.getAllStackTraces().keySet().stream()
                         .filter(t -> t.getName().equals("Server thread"))
                         .findFirst().orElse(null);
-                
-                // 注意：如果服务器在后台暂停（如挂机），Tick 可能也会卡住，但状态通常是 TIMED_WAITING 或 RUNNABLE
-                // 这里判断是否进入了 WAITING/BLOCKED，若为 WAITING 可能为死锁，若为 RUNNABLE 可能陷入了死循环
-                triggerEmergency("Server tick stuck for " + (stuckDuration / 1000) + "s. Thread state: " + 
+
+                triggerEmergency("Server tick stuck for " + (stuckDuration / 1000) + "s (stuckCount=" + stuckCount + "). Thread state: " +
                         (serverThread != null ? serverThread.getState() : "UNKNOWN"));
             }
         } else {
             lastTick = currentTick;
             lastTickTime = now;
+            stuckCount = 0; // Tick 动了，重置计数
         }
     }
 
