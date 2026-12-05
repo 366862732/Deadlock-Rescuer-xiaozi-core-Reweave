@@ -1,7 +1,8 @@
 plugins {
-    id 'net.neoforged.moddev' version '2.0.107'
     id 'maven-publish'
 }
+
+apply plugin: 'net.neoforged.moddev'
 
 version = project.mod_version
 group = project.maven_group
