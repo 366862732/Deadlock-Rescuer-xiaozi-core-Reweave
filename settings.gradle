@@ -1,0 +1,9 @@
+pluginManagement {
+	repositories {
+		maven { url = 'https://neoforged.forgecdn.net/releases' }
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = "CrashGuard"

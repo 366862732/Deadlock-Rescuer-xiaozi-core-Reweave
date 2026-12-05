@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="xiaozi_core"
+version="${version}"
+displayName="XiaoZiCore"
+authors="XiaoZi"
+description='''XiaoZi Core - Crash Prevention System'''
+
+[[dependencies.xiaozi_core]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.xiaozi_core]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
