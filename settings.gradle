@@ -6,4 +6,16 @@ pluginManagement {
 	}
 }
 
+plugins {
+	id 'net.neoforged.moddev.repositories' version '2.0.107'
+}
+
+dependencyResolutionManagement {
+	repositories {
+		getByName('Mojang Meta').url = uri('https://neoforged.forgecdn.net/mojang-meta/')
+		getByName('NeoForged Releases').url = uri('https://neoforged.forgecdn.net/releases/')
+		mavenCentral()
+	}
+}
+
 rootProject.name = "CrashGuard"

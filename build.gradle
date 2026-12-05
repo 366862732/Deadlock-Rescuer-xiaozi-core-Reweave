@@ -3,11 +3,6 @@ plugins {
     id 'maven-publish'
 }
 
-repositories {
-    maven { url = 'https://neoforged.forgecdn.net/releases' }
-    mavenCentral()
-}
-
 version = project.mod_version
 group = project.maven_group
 
