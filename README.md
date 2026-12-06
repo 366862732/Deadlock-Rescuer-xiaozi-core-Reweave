@@ -1,6 +1,6 @@
-# XiaoZiCore
+# Deadlock-Rescuer-xiaozi-core-Reweave
 
-XiaoZiCore（项目代号 `CrashGuard`）是一个面向 Minecraft 1.21.x 的 NeoForge 服务端看门狗模组，用于检测服务器主线程假死，并在无法恢复时自动保存现场、备份存档、倒计时提示后强制结束进程。
+Deadlock-Rescuer-xiaozi-core-Reweave（项目代号 `CrashGuard`）是一个面向 Minecraft 1.21.x 的 NeoForge 服务端看门狗模组，用于检测服务器主线程假死，并在无法恢复时自动保存现场、备份存档、倒计时提示后强制结束进程。
 
 > [!CAUTION]
 > 触发紧急处理时，模组会调用 `Runtime.halt(1)`绕过 JVM 正常关闭流程直接结束游戏进程。请在生产环境使用前充分测试，并保留完整备份。
@@ -33,7 +33,7 @@ XiaoZiCore（项目代号 `CrashGuard`）是一个面向 Minecraft 1.21.x 的 Ne
 
 1. 安装与对应 Minecraft 版本兼容的 NeoForge `21.1+`。
 2. 安装 Java 21。
-3. 将 `XiaoZiCore_v1.0.0_MC1.21.x.jar` 放入实例的 `mods` 目录。
+3. 将 `Deadlock-Rescuer-xiaozi-core-Reweave_v1.0.0_MC1.21.x.jar` 放入实例的 `mods` 目录。
 4. 启动游戏或服务器。
 
 预编译产物位于仓库的 `compiled/` 或 `publish/`目录中。
@@ -125,7 +125,7 @@ build/libs/
 ```text
 src/
 ├── main/java/com/xiaozi/core/
-│   ├── XiaoZiCoreMod.java       # NeoForge 模组入口与配置注册
+│   ├── Deadlock-Rescuer-xiaozi-core-ReweaveMod.java       # NeoForge 模组入口与配置注册
 │   ├── config/                  # 看门狗配置定义
 │   ├── crash/                   # 崩溃日志与诊断报告实现
 │   ├── emergency/               # 存档备份、线程转储与强制退出
