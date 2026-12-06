@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration>
+<Configuration status="WARN">
     <Appenders>
-        <Console name="Console" target="SYSTEM_OUT">
-            <PatternLayout charset="UTF-8" pattern="%d %p %c - %m%n"/>
+        <Console name="XiaoZiConsole" target="SYSTEM_OUT">
+            <PatternLayout charset="GBK" pattern="%d{HH:mm:ss.SSS} [%t/%level] [%logger{36}/]: %msg%n"/>
         </Console>
     </Appenders>
     <Loggers>
+        <Logger name="xiaozi_core" level="info" additivity="false">
+            <AppenderRef ref="XiaoZiConsole"/>
+        </Logger>
         <Root level="info">
-            <AppenderRef ref="Console"/>
+            <!-- 保留 NeoForge 默认的 Root 配置，不影响其他模组 -->
         </Root>
     </Loggers>
 </Configuration>
